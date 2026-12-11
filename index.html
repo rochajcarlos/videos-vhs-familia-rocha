@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vídeos VHS da Família Rocha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="vhs-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <circle cx="8" cy="12" r="2" />
+              <circle cx="16" cy="12" r="2" />
+              <path d="M8 14h8" />
+            </svg>
+          </div>
+          <div>
+            <h1>Vídeos VHS da Família Rocha</h1>
+            <p class="subtitle">Acervo pessoal de vídeos digitalizados e hospedados no YouTube</p>
+          </div>
+        </div>
+
+        <div class="sync-panel">
+          <div class="sync-status" id="syncStatus" aria-live="polite">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Carregando planilha...</span>
+          </div>
+          <div class="sync-actions">
+            <label class="auto-refresh-toggle" title="Atualiza automaticamente a cada 30 segundos e ao voltar para esta aba">
+              <input type="checkbox" id="autoRefreshToggle" checked />
+              <span>Atualização automática</span>
+            </label>
+            <button type="button" id="refreshBtn" class="btn btn-secondary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+              </svg>
+              Atualizar agora
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="controls-card" aria-label="Busca e filtros">
+        <div class="search-row">
+          <label for="searchInput" class="sr-only">Buscar por palavra</label>
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Buscar por palavra (ex: Mônica, aniversário, escola...)"
+              autocomplete="off"
+            />
+            <button type="button" id="clearSearchBtn" class="clear-input-btn hidden" aria-label="Limpar busca" title="Limpar busca">
+              &times;
+            </button>
+          </div>
+        </div>
+
+        <div class="filters-row">
+          <div class="filter-group">
+            <label for="temaFilter">Filtrar por TEMA</label>
+            <select id="temaFilter">
+              <option value="">Todos os temas</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="subFilter">Filtrar por SUB</label>
+            <select id="subFilter">
+              <option value="">Todos os subs</option>
+            </select>
+          </div>
+
+          <div class="filter-actions">
+            <button type="button" id="clearFiltersBtn" class="btn btn-ghost hidden">
+              Limpar filtros
+            </button>
+          </div>
+
+          <div class="results-count" id="resultsCount" aria-live="polite">
+            —
+          </div>
+        </div>
+      </section>
+
+      <section class="table-card" aria-label="Lista de vídeos">
+        <div id="errorBanner" class="error-banner hidden" role="alert"></div>
+
+        <div class="table-responsive">
+          <table class="videos-table">
+            <thead>
+              <tr>
+                <th scope="col" class="col-tema">
+                  <button type="button" class="sort-btn" data-sort="tema">
+                    TEMA <span class="sort-indicator" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="col-sub">
+                  <button type="button" class="sort-btn" data-sort="sub">
+                    SUB <span class="sort-indicator" aria-hidden="true"></span>
+                  </button>
+                </th>
+                <th scope="col" class="col-atividade">
+                  <button type="button" class="sort-btn" data-sort="atividade">
+                    ATIVIDADE <span class="sort-indicator" aria-hidden="true"></span>
+                  </button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <tr>
+                <td colspan="3" class="empty-cell">Carregando vídeos da planilha...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Dados sincronizados diretamente com a
+        <a
+          href="https://docs.google.com/spreadsheets/d/1MugJSEcTGr7aTMwrvGxmAuumb0sukQQ59I-L_7zs-fQ/edit?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Planilha Google do Acervo
+        </a>.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Modal do Player YouTube -->
+  <div id="videoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <div class="modal-badges" id="modalBadges"></div>
+          <h2 id="modalTitle" class="modal-title"></h2>
+        </div>
+        <div class="modal-header-actions">
+          <a id="modalExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            Abrir no YouTube ↗
+          </a>
+          <button type="button" id="closeModalBtn" class="modal-close-btn" aria-label="Fechar janela" title="Fechar (Esc)">
+            &times;
+          </button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="video-frame-wrap">
+          <iframe
+            id="modalIframe"
+            src=""
+            title="Player de vídeo do YouTube"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
