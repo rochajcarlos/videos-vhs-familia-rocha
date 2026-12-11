@@ -418,7 +418,7 @@
       Boolean(elements.subFilter.value);
 
     elements.clearSearchBtn.classList.toggle('hidden', !elements.searchInput.value);
-    elements.clearFiltersBtn.classList.toggle('hidden', !hasActiveFilters);
+    elements.clearFiltersBtn.disabled = !hasActiveFilters;
 
     elements.resultsCount.textContent =
       rows.length === allRows.length
