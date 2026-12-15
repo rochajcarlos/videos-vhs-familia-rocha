@@ -26,6 +26,8 @@
   <meta name="twitter:image" content="https://rochajcarlos.github.io/videos-vhs-familia-rocha/preview.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://www.youtube.com" />
+  <link rel="preconnect" href="https://i.ytimg.com" />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
@@ -168,18 +170,13 @@
       </div>
       <div class="modal-body">
         <div class="video-frame-wrap">
-          <iframe
-            id="modalIframe"
-            src=""
-            title="Player de vídeo do YouTube"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen
-          ></iframe>
+          <div id="modalIframe"></div>
         </div>
       </div>
     </div>
   </div>
 
+  <script src="https://www.youtube.com/iframe_api" async></script>
   <script src="app.js"></script>
 </body>
 </html>
