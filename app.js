@@ -24,10 +24,6 @@
     clearFiltersBtn: document.getElementById('clearFiltersBtn'),
     resultsCount: document.getElementById('resultsCount'),
     tableBody: document.getElementById('tableBody'),
-    refreshBtn: document.getElementById('refreshBtn'),
-    autoRefreshToggle: document.getElementById('autoRefreshToggle'),
-    statusDot: document.getElementById('statusDot'),
-    statusText: document.getElementById('statusText'),
     errorBanner: document.getElementById('errorBanner'),
     sortButtons: Array.from(document.querySelectorAll('.sort-btn')),
     videoModal: document.getElementById('videoModal'),
@@ -230,16 +226,6 @@
       script.src = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:json;responseHandler:${callbackName}&_cb=${Date.now()}`;
       document.head.appendChild(script);
     });
-  }
-
-  function setStatus(state, text) {
-    elements.statusDot.className = 'status-dot';
-    if (state === 'ok') {
-      elements.statusDot.classList.add('ok');
-    } else if (state === 'error') {
-      elements.statusDot.classList.add('error');
-    }
-    elements.statusText.textContent = text;
   }
 
   function showError(message) {
@@ -517,14 +503,9 @@
     }
   }
 
-  async function loadSpreadsheet({ silent = false } = {}) {
+  async function loadSpreadsheet() {
     if (isFetching) return;
     isFetching = true;
-    elements.refreshBtn.classList.add('loading');
-
-    if (!silent) {
-      setStatus('loading', 'Atualizando planilha...');
-    }
 
     try {
       let rows;
@@ -550,15 +531,7 @@
 
       hideError();
       renderTable();
-
-      const now = new Date().toLocaleTimeString('pt-BR', {
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-      });
-      setStatus('ok', `Sincronizado às ${now}`);
     } catch (err) {
-      setStatus('error', 'Erro ao sincronizar');
       showError(
         `Não foi possível carregar os dados da planilha. Verifique se a planilha continua pública para leitura. (${err.message})`
       );
@@ -568,7 +541,6 @@
       }
     } finally {
       isFetching = false;
-      elements.refreshBtn.classList.remove('loading');
     }
   }
 
@@ -578,13 +550,11 @@
       autoRefreshTimer = null;
     }
 
-    if (elements.autoRefreshToggle.checked) {
-      autoRefreshTimer = setInterval(() => {
-        if (!document.hidden) {
-          loadSpreadsheet({ silent: true });
-        }
-      }, AUTO_REFRESH_MS);
-    }
+    autoRefreshTimer = setInterval(() => {
+      if (!document.hidden) {
+        loadSpreadsheet();
+      }
+    }, AUTO_REFRESH_MS);
   }
 
   // Event listeners
@@ -604,9 +574,6 @@
     elements.subFilter.value = '';
     renderTable();
   });
-
-  elements.refreshBtn.addEventListener('click', () => loadSpreadsheet());
-  elements.autoRefreshToggle.addEventListener('change', setupAutoRefresh);
 
   elements.sortButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -640,8 +607,8 @@
   });
 
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && elements.autoRefreshToggle.checked) {
-      loadSpreadsheet({ silent: true });
+    if (!document.hidden) {
+      loadSpreadsheet();
     }
   });
 
