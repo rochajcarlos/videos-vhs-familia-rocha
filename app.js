@@ -20,7 +20,6 @@
     searchInput: document.getElementById('searchInput'),
     clearSearchBtn: document.getElementById('clearSearchBtn'),
     temaFilter: document.getElementById('temaFilter'),
-    subFilter: document.getElementById('subFilter'),
     clearFiltersBtn: document.getElementById('clearFiltersBtn'),
     resultsCount: document.getElementById('resultsCount'),
     tableBody: document.getElementById('tableBody'),
@@ -382,11 +381,9 @@
   function getFilteredAndSortedRows() {
     const query = normalizeText(elements.searchInput.value);
     const selectedTema = elements.temaFilter.value;
-    const selectedSub = elements.subFilter.value;
 
     const filtered = allRows.filter((row) => {
       if (selectedTema && row.tema !== selectedTema) return false;
-      if (selectedSub && row.sub !== selectedSub) return false;
       if (query && !row.searchBlob.includes(query)) return false;
       return true;
     });
@@ -423,8 +420,7 @@
     const rows = getFilteredAndSortedRows();
     const hasActiveFilters =
       Boolean(elements.searchInput.value.trim()) ||
-      Boolean(elements.temaFilter.value) ||
-      Boolean(elements.subFilter.value);
+      Boolean(elements.temaFilter.value);
 
     elements.clearSearchBtn.classList.toggle('hidden', !elements.searchInput.value);
     elements.clearFiltersBtn.disabled = !hasActiveFilters;
@@ -535,12 +531,6 @@
         'Todos os temas',
         getTemaLabel
       );
-      populateSelectOptions(
-        elements.subFilter,
-        allRows.map((r) => r.sub),
-        'Todos os subs',
-        getSubLabel
-      );
 
       hideError();
       renderTable();
@@ -573,7 +563,6 @@
   // Event listeners
   elements.searchInput.addEventListener('input', renderTable);
   elements.temaFilter.addEventListener('change', renderTable);
-  elements.subFilter.addEventListener('change', renderTable);
 
   elements.clearSearchBtn.addEventListener('click', () => {
     elements.searchInput.value = '';
@@ -584,7 +573,6 @@
   elements.clearFiltersBtn.addEventListener('click', () => {
     elements.searchInput.value = '';
     elements.temaFilter.value = '';
-    elements.subFilter.value = '';
     renderTable();
   });
 
