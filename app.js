@@ -439,7 +439,7 @@
     if (rows.length === 0) {
       const tr = document.createElement('tr');
       const td = document.createElement('td');
-      td.colSpan = 3;
+      td.colSpan = 2;
       td.className = 'empty-cell';
       td.textContent =
         allRows.length === 0
@@ -463,15 +463,6 @@
         temaBadge.title = `Sigla na planilha: ${row.tema}`;
       }
       tdTema.appendChild(temaBadge);
-
-      const tdSub = document.createElement('td');
-      const subBadge = document.createElement('span');
-      subBadge.className = 'badge badge-sub';
-      subBadge.textContent = row.subLabel || '—';
-      if (row.sub && row.subLabel !== row.sub) {
-        subBadge.title = `Sigla na planilha: ${row.sub}`;
-      }
-      tdSub.appendChild(subBadge);
 
       const tdAtividade = document.createElement('td');
       if (isSafeHttpUrl(row.urlFinal)) {
@@ -509,7 +500,6 @@
       }
 
       tr.appendChild(tdTema);
-      tr.appendChild(tdSub);
       tr.appendChild(tdAtividade);
       fragment.appendChild(tr);
     }
@@ -560,7 +550,7 @@
       );
       if (allRows.length === 0) {
         elements.tableBody.innerHTML =
-          '<tr><td colspan="3" class="empty-cell">Não foi possível carregar os vídeos.</td></tr>';
+          '<tr><td colspan="2" class="empty-cell">Não foi possível carregar os vídeos.</td></tr>';
       }
     } finally {
       isFetching = false;
